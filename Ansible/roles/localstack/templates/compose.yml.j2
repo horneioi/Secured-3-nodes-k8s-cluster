@@ -6,9 +6,16 @@ services:
       - "{{ localstack_port }}:4566"
     environment:
       LOCALSTACK_AUTH_TOKEN: "{{ localstack_auth_token }}"
+      HTTP_PROXY: "{{ proxy_http_url }}"
+      HTTPS_PROXY: "{{ proxy_http_url }}"
+      http_proxy: "{{ proxy_http_url }}"
+      https_proxy: "{{ proxy_http_url }}"
+      NO_PROXY: "localhost,127.0.0.1,::1,192.168.0.240,192.168.0.132,192.168.0.124,192.168.0.183,.localhost.localstack.cloud,.node"
+      no_proxy: "localhost,127.0.0.1,::1,192.168.0.240,192.168.0.132,192.168.0.124,192.168.0.183,.node"
       SERVICES: s3,sts
       AWS_DEFAULT_REGION: "{{ localstack_region }}"
       DEBUG: "0"
+    
     volumes:
       - localstack_data:/var/lib/localstack
 
